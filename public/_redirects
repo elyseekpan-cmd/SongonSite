@@ -1,0 +1,4 @@
+# Redirect www to non-www
+# https://www.mairiesongon.org/* https://mairiesongon.org/:splat 301
+
+# SPA fallback not needed for SSG - each route has its own index.html

@@ -1,0 +1,128 @@
+/* ===== Card ===== */
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.cardBody {
+  padding: var(--space-6);
+}
+
+/* ===== Button ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-8);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-base);
+  transition: background-color var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btnPrimary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btnPrimary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btnSecondary {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.btnSecondary:hover {
+  background: var(--color-secondary-dark);
+}
+
+.btnOutline {
+  background: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+}
+
+.btnOutline:hover {
+  background: var(--color-white);
+  color: var(--color-primary-dark);
+}
+
+/* ===== Section Title ===== */
+.sectionTitle {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.sectionTitle h2 {
+  margin-bottom: var(--space-3);
+}
+
+.sectionTitleLine {
+  width: 60px;
+  height: 3px;
+  background: var(--color-primary);
+  margin-inline: auto;
+  transform-origin: center;
+}
+
+html.js-loaded .sectionTitleLine {
+  transform: scaleX(0);
+}
+
+html.js-loaded .visible .sectionTitleLine {
+  animation: lineExpand 0.6s ease 0.3s forwards;
+}
+
+.sectionTitleSub {
+  color: var(--color-gray-500);
+  font-size: var(--text-lg);
+  margin-top: var(--space-4);
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* ===== Image Placeholder ===== */
+.imagePlaceholder {
+  background: var(--color-gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-400);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.imagePlaceholderIcon {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-2);
+}
+
+.imagePlaceholderInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}

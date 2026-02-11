@@ -1,0 +1,98 @@
+/* ===== Keyframes ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes lineExpand {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ===== Scroll Reveal Classes ===== */
+/*
+  SSG hydration safety: .reveal starts invisible only after JS loads.
+  Static HTML (no JS) renders fully visible since html won't have .js-loaded class.
+*/
+html.js-loaded .reveal {
+  opacity: 0;
+}
+
+html.js-loaded .reveal.visible {
+  animation-fill-mode: forwards;
+}
+
+html.js-loaded .reveal-up.visible {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+html.js-loaded .reveal-left.visible {
+  animation: slideInLeft 0.6s ease forwards;
+}
+
+html.js-loaded .reveal-right.visible {
+  animation: slideInRight 0.6s ease forwards;
+}
+
+/* Stagger delays */
+html.js-loaded .reveal-delay-1.visible { animation-delay: 0.1s; }
+html.js-loaded .reveal-delay-2.visible { animation-delay: 0.2s; }
+html.js-loaded .reveal-delay-3.visible { animation-delay: 0.3s; }
+html.js-loaded .reveal-delay-4.visible { animation-delay: 0.4s; }
+html.js-loaded .reveal-delay-5.visible { animation-delay: 0.5s; }
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.js-loaded .reveal {
+    opacity: 1;
+  }
+}
